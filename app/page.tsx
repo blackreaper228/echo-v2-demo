@@ -1,12 +1,13 @@
 'use client';
 
 import { useState } from 'react';
-import { Radio } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { CallRoom } from './room';
+
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
 export default function Home() {
   const [name, setName] = useState('Коля');
@@ -20,11 +21,8 @@ export default function Home() {
     <main className="echo-call grid min-h-screen place-items-center p-4">
       <Card className="w-full max-w-sm border-zinc-800 bg-zinc-950/90 text-zinc-100 backdrop-blur-md">
         <CardHeader className="space-y-2">
-          <div className="flex items-center gap-2.5 text-sm font-bold">
-            <span className="echo-call-logo grid size-7 place-items-center rounded-lg">
-              <Radio className="size-[18px]" />
-            </span>
-            Echo v2 · Демо
+          <div className="flex items-center">
+            <img src={`${BASE}/echo-logo.png`} alt="Echo" className="block h-[22px] w-auto select-none" />
           </div>
           <CardTitle className="text-xl text-white">Вернуться в комнату</CardTitle>
           <CardDescription className="text-zinc-400">

@@ -16,7 +16,6 @@ import {
   MicOff,
   MonitorUp,
   Mountain,
-  Radio,
   RadioTower,
   RefreshCw,
   Shrink,
@@ -286,11 +285,8 @@ export function CallRoom({ name, onLeave }: Props) {
   return (
     <main className="echo-call fixed inset-x-0 top-0 flex h-[100dvh] flex-col overflow-hidden">
       <header className="echo-call-header flex shrink-0 items-center justify-between">
-        <div className="flex items-center gap-2.5 text-sm font-bold">
-          <span className="echo-call-logo grid size-7 place-items-center rounded-lg">
-            <Radio className="size-[18px]" />
-          </span>
-          Echo
+        <div className="flex items-center">
+          <img src={`${BASE}/echo-logo.png`} alt="Echo" className="block h-[22px] w-auto select-none" />
         </div>
 
         {/* Stream source quick switcher in header */}
@@ -324,16 +320,6 @@ export function CallRoom({ name, onLeave }: Props) {
           >
             <Film className="size-3.5" />
             Кино
-          </button>
-          <button
-            type="button"
-            onClick={() => void startLiveScreenCapture()}
-            className={`hidden items-center gap-1.5 rounded-full px-3 py-1 font-medium transition-colors sm:inline-flex ${
-              sharing && streamSource === 'live' ? 'bg-emerald-400 text-zinc-950' : 'text-zinc-400 hover:text-zinc-100'
-            }`}
-          >
-            <MonitorUp className="size-3.5" />
-            Свой экран
           </button>
         </div>
 
