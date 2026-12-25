@@ -141,13 +141,15 @@
   stroke: currentColor;
 }
 
-.echo-lottie-icon svg g path[fill]:not([fill='none']):not([fill='rgb(20,19,21)']),
-.echo-lottie-icon svg g rect[fill]:not([fill='none']):not([fill='rgb(20,19,21)']) {
+.echo-lottie-icon svg g path[fill]:not([fill='none']):not([fill='rgb(20,19,21)']):not([fill='rgb(19,18,21)']),
+.echo-lottie-icon svg g rect[fill]:not([fill='none']):not([fill='rgb(20,19,21)']):not([fill='rgb(19,18,21)']) {
   fill: currentColor;
 }
 
 .echo-lottie-icon svg g path[fill='rgb(20,19,21)'],
-.echo-lottie-icon svg g rect[fill='rgb(20,19,21)'] {
+.echo-lottie-icon svg g rect[fill='rgb(20,19,21)'],
+.echo-lottie-icon svg g path[fill='rgb(19,18,21)'],
+.echo-lottie-icon svg g rect[fill='rgb(19,18,21)'] {
   fill: var(--echo-control-bg, #141315);
   transition: fill 150ms ease;
 }
