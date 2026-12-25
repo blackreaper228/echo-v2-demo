@@ -1,0 +1,379 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.echo-call {
+  background-color: #09090b;
+  background-image: url('./assets/room-background.jpg');
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-blend-mode: lighten;
+  color: #f5f5f5;
+}
+
+.echo-call-header {
+  height: 50px;
+  padding-inline: 14px;
+}
+
+.echo-call-logo {
+  background: #f5f5f5;
+  color: #09090b;
+}
+
+.echo-call-status {
+  padding: 1px 9px;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.echo-call-footer {
+  padding: 0 8px max(18px, env(safe-area-inset-bottom));
+}
+
+.echo-call-island {
+  --echo-call-gap: 10px;
+  position: relative;
+  gap: var(--echo-call-gap);
+  padding: 12px;
+  border-radius: 9999px;
+  background: #141315;
+}
+
+.echo-clip-slot {
+  margin-inline-start: calc(var(--echo-call-gap) * var(--echo-clip-gap-offset, 0));
+}
+
+.echo-soundpad-progress {
+  background: #fff;
+  box-shadow: 0 0 4px rgb(255 255 255 / 90%), 0 0 9px rgb(255 255 255 / 55%);
+  opacity: 0;
+  animation: echo-soundpad-fill linear backwards;
+}
+
+.echo-soundpad-pulse {
+  background: radial-gradient(circle, rgb(255 255 255 / 55%) 0%, rgb(255 255 255 / 27%) 34%, transparent 70%);
+}
+
+.echo-soundpad-emoji-picker .EmojiPickerReact {
+  --epr-dark-bg-color: #09090b;
+  --epr-dark-picker-border-color: #28282b;
+  --epr-dark-category-label-bg-color: #09090b;
+  --epr-dark-category-icon-active-color: #f5f5f5;
+  --epr-dark-category-icon-inactive-color: #a1a1aa;
+  --epr-dark-highlight-color: #71717a;
+  --epr-dark-hover-bg-color: #27272a;
+  --epr-dark-focus-bg-color: #27272a;
+  --epr-dark-search-input-bg-color: #18181b;
+  --epr-dark-search-input-bg-color-active: #18181b;
+  --epr-dark-text-color: #e4e4e7;
+  --epr-picker-border-radius: 8px;
+  --epr-search-input-border-radius: 6px;
+  --epr-search-input-height: 34px;
+  --epr-emoji-size: 22px;
+  --epr-emoji-padding: 5px;
+  --epr-horizontal-padding: 10px;
+  --epr-category-label-height: 30px;
+}
+
+@keyframes echo-soundpad-fill {
+  from { opacity: 1; transform: scaleX(0); }
+  to { opacity: 1; transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .echo-soundpad-progress { animation-name: none; }
+}
+
+.echo-call-control {
+  width: 42px;
+  height: 42px;
+  flex: none;
+  overflow: hidden;
+  border: 1px solid #28282b;
+  border-radius: 50%;
+  box-shadow: none;
+}
+
+.echo-call-control,
+.echo-call-control.echo-mic-control[data-tone='neutral'] {
+  --echo-control-bg: #141315;
+  background: #141315;
+  color: #b4b4b7;
+}
+
+.echo-call-control:disabled {
+  pointer-events: auto;
+  cursor: not-allowed;
+}
+
+.echo-call-control:not(:disabled):where(:not(.echo-mic-control)):hover {
+  --echo-control-bg: #252528;
+  background: #252528;
+  color: #f5f5f5;
+}
+
+.echo-call .echo-call-control svg {
+  width: 20px;
+  height: 20px;
+}
+
+.echo-lottie-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  pointer-events: none;
+}
+
+.echo-call .echo-call-control .echo-lottie-icon svg {
+  width: 30px;
+  height: 30px;
+  overflow: visible;
+}
+
+.echo-lottie-icon svg g path[stroke],
+.echo-lottie-icon svg g line[stroke],
+.echo-lottie-icon svg g circle[stroke],
+.echo-lottie-icon svg g rect[stroke] {
+  stroke: currentColor;
+}
+
+.echo-lottie-icon svg g path[fill]:not([fill='none']):not([fill='rgb(20,19,21)']),
+.echo-lottie-icon svg g rect[fill]:not([fill='none']):not([fill='rgb(20,19,21)']) {
+  fill: currentColor;
+}
+
+.echo-lottie-icon svg g path[fill='rgb(20,19,21)'],
+.echo-lottie-icon svg g rect[fill='rgb(20,19,21)'] {
+  fill: var(--echo-control-bg, #141315);
+  transition: fill 150ms ease;
+}
+
+.echo-call-icon {
+  display: inline-flex;
+  pointer-events: none;
+}
+
+.echo-share-card:fullscreen {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  border-radius: 0;
+}
+
+.echo-share-open {
+  background-color: rgb(0 0 0 / var(--echo-share-dim, 0));
+}
+
+.echo-share-hint {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.echo-share-open:focus-visible {
+  --echo-share-dim: 0.2;
+}
+
+.echo-share-open:focus-visible .echo-share-hint {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .echo-share-open:hover {
+    --echo-share-dim: 0.2;
+  }
+
+  .echo-share-open:hover .echo-share-hint {
+    opacity: 1;
+  }
+}
+
+.echo-call-control[data-tone='active'] {
+  --echo-control-bg: #34d399;
+  border-color: #34d399;
+  background: #34d399;
+  color: #052e25;
+}
+
+.echo-call-control[data-tone='active']:hover {
+  --echo-control-bg: #6ee7b7;
+  background: #6ee7b7;
+}
+
+.echo-call-control[data-state='open'],
+.echo-call-control[data-state='open']:hover {
+  --echo-control-bg: #343438;
+  border-color: #48484d;
+  background: #343438;
+  color: #f5f5f5;
+}
+
+.echo-call-control[data-tone='danger'],
+.echo-call-control.echo-mic-control[data-tone='danger'] {
+  --echo-control-bg: #7f1d1d;
+  border-color: #7f1d1d;
+  background: #7f1d1d;
+  color: #fff;
+}
+
+.echo-call-control[data-tone='danger']:where(:not(.echo-mic-control)):hover {
+  --echo-control-bg: #991b1b;
+  background: #991b1b;
+}
+
+.echo-call-divider {
+  width: 1px;
+  height: 36px;
+  margin-inline: 6px;
+  flex: none;
+  background: #28282b;
+}
+
+.echo-participant {
+  background:
+    linear-gradient(to bottom, transparent 70%, rgb(0 0 0 / 24%)),
+    radial-gradient(ellipse 52% 78% at 50% 49%, #2b2b2e 0%, #232326 32%, #18181a 70%, #131315 100%);
+}
+
+.echo-avatar-glow {
+  box-shadow: 0 0 36px 8px rgb(255 255 255 / 28%);
+}
+
+.echo-avatar-glow[data-compact='true'] {
+  box-shadow: 0 0 13px 3px rgb(255 255 255 / 24%);
+}
+
+.echo-avatar {
+  border: 1px solid #38383b;
+  background: #131315;
+}
+
+.echo-avatar-initial {
+  background: linear-gradient(155deg, #f1f1f2, #77777c);
+  background-clip: text;
+  color: transparent;
+  line-height: 1;
+}
+
+.echo-waiting {
+  color: #71717a;
+  font-size: 13px;
+  line-height: 20px;
+  text-align: center;
+}
+
+@media (max-width: 539px) {
+  .echo-call-island { --echo-call-gap: 6px; padding: 9px; }
+  .echo-call-control { width: min(42px, calc((100vw - 98px) / 9)); height: auto; aspect-ratio: 1; }
+  .echo-call .echo-call-control svg { width: 18px; height: 18px; }
+  .echo-lottie-icon,
+  .echo-call .echo-call-control .echo-lottie-icon svg { width: 27px; height: 27px; }
+  .echo-call-divider { height: 28px; margin-inline: 3px; }
+}
+
+@media (max-width: 399px) {
+  .echo-call-island { --echo-call-gap: 3px; padding-inline: 6px; }
+  .echo-call-control { width: calc((100vw - 64px) / 9); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .echo-call-settings {
+    transform-origin: var(--radix-dropdown-menu-content-transform-origin, var(--radix-popover-content-transform-origin));
+  }
+
+  .echo-call-settings[data-state='open'] {
+    animation: echo-settings-in 180ms ease-out both;
+  }
+
+  .echo-call-settings[data-state='closed'] {
+    animation: echo-settings-out 130ms ease-in both;
+  }
+
+  .echo-call-icon {
+    transition: transform 140ms ease-out;
+  }
+
+  .echo-call-control:focus-visible > .echo-call-icon {
+    transform: scale(1.12);
+  }
+
+  .echo-share-video {
+    transition: transform 160ms ease-out;
+  }
+
+  .echo-share-open {
+    transition: background-color 140ms ease-out;
+  }
+
+  .echo-share-hint {
+    transition: opacity 140ms ease-out;
+  }
+
+  .echo-share-card:has(.echo-share-open:focus-visible) .echo-share-video {
+    transform: scale(1.018);
+  }
+
+  .echo-screen-shares {
+    animation: echo-room-enter 220ms ease-out;
+  }
+
+  .echo-tiles-expanded {
+    animation: echo-tiles-reveal 260ms ease-out;
+  }
+
+  .echo-tiles-compact {
+    animation: echo-room-enter 180ms ease-out;
+  }
+
+  .echo-screen-shares-closing {
+    animation: echo-room-exit var(--echo-share-exit) ease-out both;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .echo-call-control:not(:disabled):hover > .echo-call-icon:not(:has(.echo-lottie-icon)) {
+    transform: scale(1.12);
+  }
+
+  .echo-share-card:has(.echo-share-open:hover) .echo-share-video {
+    transform: scale(1.018);
+  }
+}
+
+@keyframes echo-settings-in {
+  from { opacity: 0; transform: translateY(6px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes echo-settings-out {
+  from { opacity: 1; transform: none; }
+  to { opacity: 0; transform: translateY(6px) scale(0.98); }
+}
+
+.echo-screen-shares-closing article:not(:has(canvas[data-has-frame])) {
+  visibility: hidden;
+}
+
+@keyframes echo-room-enter {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes echo-room-exit {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: scale(0.98); }
+}
+
+@keyframes echo-tiles-reveal {
+  from { opacity: 0.55; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@layer base {
+  :root { --background: 240 10% 3.9%; --foreground: 0 0% 98%; --card: 240 10% 6%; --card-foreground: 0 0% 98%; --popover: 240 10% 6%; --popover-foreground: 0 0% 98%; --primary: 0 0% 98%; --primary-foreground: 240 5.9% 10%; --secondary: 240 3.7% 15.9%; --secondary-foreground: 0 0% 98%; --muted: 240 3.7% 15.9%; --muted-foreground: 240 5% 64.9%; --accent: 240 3.7% 15.9%; --accent-foreground: 0 0% 98%; --destructive: 0 62.8% 30.6%; --destructive-foreground: 0 0% 98%; --border: 240 3.7% 15.9%; --input: 240 3.7% 15.9%; --ring: 240 4.9% 83.9%; --radius: .75rem; }
+  * { @apply border-border; }
+  body { @apply min-h-screen bg-background text-foreground antialiased; font-family: Arial, Helvetica, sans-serif; }
+}
